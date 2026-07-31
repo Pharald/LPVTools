@@ -1,104 +1,145 @@
-        /* Reset and base styles */
-        html, body, div, span, applet, object, iframe, h1, h2, h3, h4, h5, h6, p, blockquote, pre, a, abbr, acronym, address, big, cite, code, del, dfn, em, font, img, ins, kbd, q, s, samp, small, strike, strong, sub, sup, tt, var, b, u, i, center, dl, dt, dd, ol, ul, li, fieldset, form, label, legend, table, caption, tbody, tfoot, thead, tr, th, td {
-            margin: 0;
-            padding: 0;
-            border: 0;
-            outline: 0;
-            font-size: 100%;
-            vertical-align: baseline;
-            background: transparent;
-        }
-        body {
-            line-height: 1.5;
-            font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
-            font-size: 14px;
-            color: #000;
-            background: #fff;
-        }
-        h1 {
-            font-size: 1.8em; /* Slightly smaller than before */
-            color: #d55000;
-            margin: 20px 0 0px; /* Reduce bottom margin to decrease spacing */
-            font-weight: normal; /* Removed bold styling */
-            text-align: left;
-        }
-        .header-line {
-            border-top: 1px solid #d6d4d4;
-            border-bottom: 1px solid #d6d4d4;
-            margin: 10px 0;
-        }
-        h2 {
-            font-size: 1.2em;
-            color: #000;
-            font-weight: bold;
-            margin-bottom: 8px;
-            border-bottom: 1px solid #d6d4d4;
-        }
-        p {
-            font-size: 1em; /* Default font size */        
-        }
-        pre {
-            font-size: 1em; /* Default font size */
-            color: grey; /* Change font color to grey */
-            margin-top: 0; /* Remove top margin to reduce spacing */
-            margin-bottom: 10px; /* Optional: Adjust bottom margin if needed */
-            line-height: 1.2; /* Adjust line height for tighter spacing */
-        }
-        a {
-            color: #005fce;
-            text-decoration: none;
-        }
-        a:hover {
-            text-decoration: underline;
-        }
-        footer {
-            margin-top: 25px;
-            padding-top: 10px;
-            border-top: 1px dotted #878787;
-            font-size: 0.8em;
-            color: #878787;
-            text-align: left;
-        }
-        footer a {
-            color: #878787;
-        }
-        footer a:hover {
-            text-decoration: underline;
-        }
-        .content {
-            padding: 20px;
-        }
-        /* Navigation bar styles */
-        .navbar {
-            display: flex;
-            align-items: center;
-            background-color: #f4f4f4;
-            padding: 10px 20px;
-            border-bottom: 1px solid #d6d4d4;
-        }
-        .navbar-nav {
-            list-style: none;
-            display: flex;
-            gap: 15px;
-        }
-        .navbar-nav .nav-item {
-            display: inline-block;
-        }
-        .navbar-nav .nav-link {
-            color: #005fce;
-            text-decoration: none;
-            font-size: 14px;
-        }
-        .navbar-nav .nav-link:hover {
-            text-decoration: underline;
-        }
 
-        table th, table td {
-            text-align: left;
-            padding: 8px;
-            border: 1px solid #ddd;
-        }
-        table th {
-            background-color: #f2f2f2;
-            font-weight: bold;
-        }
+/* Header Styles */
+h1 {
+    color: #d55000;
+    font-weight: normal;
+    font-size: 1.5em;
+    margin-bottom: 32px;
+    margin-top: 0;
+}
+
+h2 {
+    font-size: 14px;
+    font-weight: bold;
+    color: #333;
+    margin-top: 32px;
+    margin-bottom: 16px;
+    border-bottom: 1px solid #e0e0e0;
+    padding-bottom: 4px;
+}
+
+/* Navigation Bar Styles */
+.navbar {
+    display: flex;
+    align-items: center;
+    background-color: #f4f4f4;
+    padding: 10px 20px;
+    border-bottom: 1px solid #d6d4d4;
+    margin-bottom: 0;
+}
+
+.navbar-nav {
+    list-style: none;
+    display: flex;
+    gap: 15px;
+    margin: 0;
+    padding: 0;
+}
+
+.navbar-nav .nav-item {
+    display: inline-block;
+}
+
+.navbar-nav .nav-link {
+    color: #005fce;
+    text-decoration: none;
+    font-size: 14px;
+    padding: 8px 12px;
+    display: block;
+}
+
+.navbar-nav .nav-link:hover {
+    text-decoration: underline;
+    background: #e0e0e0;
+    border-radius: 3px;
+}
+
+/* Table Styles */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 32px;
+}
+
+table th {
+    background: #f4f4f4;
+    font-weight: bold;
+    border-bottom: 1px solid #e0e0e0;
+    border: 1px solid #d3d3d3; /* Grey border around each cell */
+    padding: 8px 16px;
+    text-align: left;
+    font-size: 12px;
+}
+
+table td {
+    background: #fff;
+    border-bottom: 1px solid #e0e0e0;
+    border: 1px solid #d3d3d3; /* Grey border around each cell */
+    padding: 8px 16px;
+    vertical-align: top;
+    font-size: 12px;
+}
+
+table tr:hover td {
+    background: #f9f9f9;
+}
+
+table a {
+    color: #0076a8;
+    text-decoration: none;
+}
+
+table a:hover {
+    text-decoration: underline;
+}
+
+/* Footer Styles */
+footer {
+    margin-top: 40px;
+    padding: 16px 0 0 0;
+    border-top: 1px dotted #878787;
+    font-size: 0.95em;
+    color: #878787;
+    text-align: left;
+}
+
+/* Collapsible Section Styles */
+.collapsible {
+    cursor: pointer;
+    background: #f4f4f4;
+    border: 1px solid #e0e0e0;
+    border-radius: 4px;
+    padding: 12px 16px;
+    font-size: 16px;
+    font-weight: bold;
+    color: #005fce;
+    text-align: left;
+    width: 100%;
+    outline: none;
+}
+
+.collapsible:hover {
+    background: #e0e0e0;
+}
+
+.collapsible:after {
+    content: '\25BC'; /* Down arrow */
+    float: right;
+}
+
+.collapsible.active:after {
+    content: '\25B2'; /* Up arrow */
+}
+
+.content {
+    display: none;
+    padding: 0 16px;
+    overflow: hidden;
+    border-left: 1px solid #e0e0e0;
+    border-right: 1px solid #e0e0e0;
+    border-bottom: 1px solid #e0e0e0;
+}
+
+.content.show {
+    display: block;
+}

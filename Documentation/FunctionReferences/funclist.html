@@ -1,121 +1,196 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
+  <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="generator" content="MATLAB 8.4">
     <meta name="DC.date" content="2026-07-17">
     <meta name="DC.source" content="funclist_OriginalSourceForHTML.m">
-    <link rel="stylesheet" href="../styles.css">
-    <title>List of Functions in the LPVTools Toolbox</title>
+    <link rel="stylesheet" href="../styles.css?v=1.0">
+     <title>List of Functions in the LPVTools Toolbox</title>
 </head>
 <body>
-   <!-- Navigation Bar -->
-    <nav class="navbar">
-        <ul class="navbar-nav">
-            <li class="nav-item">
-                <a class="nav-link" href="../LPVToolsIntroPage.html?s_tid=CRUX_topnav">Documentation</a>
-            </li>
-            <li class="nav-item">
-                <a class="nav-link" href="../Demos/DemoList.html?s_tid=CRUX_topnav">Examples</a>
-            </li>
-            <li class="nav-item">
-                <a class="nav-link" href="funclist.html?s_tid=CRUX_topnav">Functions</a>
-            </li>
-        </ul>
-    </nav>
+   <!-- Navbar container for JS loader -->
+  <!-- navbar.html -->
+<nav class="navbar">
+    <ul class="navbar-nav">
+        <li class="nav-item">
+            <a class="nav-link" href="../LPVToolsIntroPage.html?s_tid=CRUX_topnav">Documentation</a>
+        </li>
+        <li class="nav-item">
+            <a class="nav-link" href="../Demos/Demolist.html?s_tid=CRUX_topnav">Examples</a>
+        </li>
+        <li class="nav-item">
+            <a class="nav-link" href="funclist.html?s_tid=CRUX_topnav">Functions</a>
+        </li>
+    </ul>
+</nav>
 
-    <header>
-        <h1>List of Functions in the LPVTools Toolbox</h1>
-    </header>
 
-   <main>
-        <section>
-            <h2>Manipulation of Parameter Dependent Models</h2>
-            <table>
-                <thead>
-                    <tr>
-                        <th>Function</th>
-                        <th>Description</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <tr>
-                        <td><a href="./DOMUNION/html/DOMUNIONdoc.html">domunion</a></td>
-                        <td>Map LPV objects onto a common domain.</td>
-                    </tr>
-                    <tr>
-                        <td><a href="./GRID2LFT/html/GRID2LFTdoc.html">grid2lft</a></td>
-                        <td>Transform a grid-based LPV model into an LFT model.</td>
-                    </tr>
-                    <tr>
-                        <td><a href="./LFT2GRID/html/LFT2GRIDdoc.html">lft2grid</a></td>
-                        <td>Transform an LFT model into a grid-based LPV model.</td>
-                    </tr>
-                    <tr>
-                        <td><a href="./LPVSPLIT/html/LPVSPLITdoc.html">lpvsplit</a></td>
-                        <td>Extract grid-based LPV model data based on IV range.</td>
-                    </tr>
-                    <tr>
-                        <td><a href="./LPVINTERP/html/LPVINTERPdoc.html">lpvinterp</a></td>
-                        <td>Interpolate a grid-based LPV object.</td>
-                    </tr>
-                    <tr>
-                        <td><a href="./LPVSUBS/html/LPVSUBSdoc.html">lpvsubs</a></td>
-                        <td>Substitute values for parameters.</td>
-                    </tr>
-                    <tr>
-                        <td><a href="./LPVELIMIV/html/LPVELIMIVdoc.html">lpvelimiv</a></td>
-                        <td>Eliminate singleton independent variables.</td>
-                    </tr>
-                    <tr>
-                        <td><a href="./LPVSAMPLE/html/LPVSAMPLEdoc.html">lpvsample</a></td>
-                        <td>Sample an LPV model at randomly chosen parameter values.</td>
-                    </tr>
-                    <tr>
-                        <td><a href="./LPVBALANCE/html/LPVBALANCEdoc.html">lpvbalance</a></td>
-                        <td>Diagonal scaling for PSS objects.</td>
-                    </tr>
-                    <tr>
-                        <td><a href="./LPVPLOT/html/LPVPLOTdoc.html">lpvplot</a></td>
-                        <td>Plot PMAT data as a function of the parameter.</td>
-                    </tr>
-                </tbody>
-            </table>
-        </section>
 
-        <section>
-            <h2>Model Order Reduction</h2>
-            <table>
-                <thead>
-                    <tr>
-                        <th>Function</th>
-                        <th>Description</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <tr>
-                        <td><a href="./LPVGRAM/html/LPVGRAMdoc.html">lpvgram</a></td>
-                        <td>Compute Gramians for PSS objects.</td>
-                    </tr>
-                    <tr>
-                        <td><a href="./LPVBALREAL/html/LPVBALREALdoc.html">lpvbalreal</a></td>
-                        <td>Perform Gramian-based balancing for PSS objects.</td>
-                    </tr>
-                    <tr>
-                        <td><a href="./LPVBALANCMR/html/LPVBALANCMRdoc.html">lpvbalancmr</a></td>
-                        <td>Balanced truncation model reduction.</td>
-                    </tr>
-                    <tr>
-                        <td><a href="./LPVNCFMR/html/LPVNCFMRdoc.html">lpvncfmr</a></td>
-                        <td>Balanced normalized coprime factor model reduction.</td>
-                    </tr>
-                </tbody>
-            </table>
-        </section>
+  <div class="doc-content">
+    <h1>List of Functions in the LPVTools Toolbox</h1>
 
-        <!-- Add similar sections for other categories -->
-    </main>
-   
+    <!-- Category 1 -->
+    <section id="manipulation">
+      <h2>Manipulation of Parameter Dependent Models</h2>
+      <table class="referencelist">
+         <tbody>
+          <tr>
+            <td><a href="./DOMUNION/html/DOMUNIONdoc.html">domunion</a></td>
+            <td>Map LPV objects onto a common domain.</td>
+          </tr>
+          <tr>
+            <td><a href="./GRID2LFT/html/GRID2LFTdoc.html">grid2lft</a></td>
+            <td>Transform a grid-based LPV model into an LFT model.</td>
+          </tr>
+          <tr>
+            <td><a href="./LFT2GRID/html/LFT2GRIDdoc.html">lft2grid</a></td>
+            <td>Transform an LFT model into a grid-based LPV model.</td>
+          </tr>
+          <tr>
+            <td><a href="./LPVSPLIT/html/LPVSPLITdoc.html">lpvsplit</a></td>
+            <td>Extract grid-based LPV model data based on IV range.</td>
+          </tr>
+          <tr>
+            <td><a href="./LPVINTERP/html/LPVINTERPdoc.html">lpvinterp</a></td>
+            <td>Interpolate a grid-based LPV object.</td>
+          </tr>
+          <tr>
+            <td><a href="./LPVSUBS/html/LPVSUBSdoc.html">lpvsubs</a></td>
+            <td>Substitute values for parameters.</td>
+          </tr>
+          <tr>
+            <td><a href="./LPVELIMIV/html/LPVELIMIVdoc.html">lpvelimiv</a></td>
+            <td>Eliminate singleton independent variables.</td>
+          </tr>
+          <tr>
+            <td><a href="./LPVSAMPLE/html/LPVSAMPLEdoc.html">lpvsample</a></td>
+            <td>Sample an LPV model at randomly chosen parameter values.</td>
+          </tr>
+          <tr>
+            <td><a href="./LPVBALANCE/html/LPVBALANCEdoc.html">lpvbalance</a></td>
+            <td>Diagonal scaling for PSS objects.</td>
+          </tr>
+          <tr>
+            <td><a href="./LPVPLOT/html/LPVPLOTdoc.html">lpvplot</a></td>
+            <td>Plot PMAT data as a function of the parameter.</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- Category 2 -->
+    <section id="reduction">
+      <h2>Model Order Reduction</h2>
+      <table class="referencelist">
+         <tbody>
+          <tr>
+            <td><a href="./LPVGRAM/html/LPVGRAMdoc.html">lpvgram</a></td>
+            <td>Compute Gramians for PSS objects.</td>
+          </tr>
+          <tr>
+            <td><a href="./LPVBALREAL/html/LPVBALREALdoc.html">lpvbalreal</a></td>
+            <td>Perform Gramian-based balancing for PSS objects.</td>
+          </tr>
+          <tr>
+            <td><a href="./LPVBALANCMR/html/LPVBALANCMRdoc.html">lpvbalancmr</a></td>
+            <td>Balanced truncation model reduction.</td>
+          </tr>
+          <tr>
+            <td><a href="./LPVNCFMR/html/LPVNCFMRdoc.html">lpvncfmr</a></td>
+            <td>Balanced normalized coprime factor model reduction.</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- Category 3 -->
+    <section id="robustness">
+      <h2>Robustness and Worst-Case Analysis</h2>
+      <table class="referencelist">
+        <tbody>
+          <tr>
+            <td><a href="./LPVNORM/html/LPVNORMdoc.html">lpvnorm</a></td>
+            <td>Bound on induced L2 norm for PSS systems.</td>
+          </tr>
+          <tr>
+            <td><a href="./LPVWCGAIN/html/LPVWCGAINdoc.html">lpvwcgain</a></td>
+            <td>Worst-case gain of an uncertain LPV system.</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- Category 4 -->
+    <section id="synthesis">
+      <h2>Controller Synthesis</h2>
+      <table class="referencelist">
+         <tbody>
+          <tr>
+            <td><a href="./LPVSYN/html/LPVSYNdoc.html">lpvsyn</a></td>
+            <td>Synthesize an LPV controller.</td>
+          </tr>
+          <tr>
+            <td><a href="./LPVNCFSYN/html/LPVNCFSYNdoc.html">lpvncfsyn</a></td>
+            <td>Normalized coprime factor LPV controller synthesis.</td>
+          </tr>
+          <tr>
+            <td><a href="./LPVMIXSYN/html/LPVMIXSYNdoc.html">lpvmixsyn</a></td>
+            <td>LPV loop-shaping synthesis.</td>
+          </tr>
+          <tr>
+            <td><a href="./LPVLOOPSHAPE/html/LPVLOOPSHAPEdoc.html">lpvloopshape</a></td>
+            <td>LPV mixed-sensitivity synthesis.</td>
+          </tr>
+          <tr>
+            <td><a href="./LPVSFSYN/html/LPVSFSYNdoc.html">lpvsfsyn</a></td>
+            <td>Synthesize an LPV state feedback controller.</td>
+          </tr>
+          <tr>
+            <td><a href="./LPVESTSYN/html/LPVESTSYNdoc.html">lpvestsyn</a></td>
+            <td>Synthesize an LPV state estimator.</td>
+          </tr>
+          <tr>
+            <td><a href="./LPVSTOCHSYN/html/LPVSTOCHSYNdoc.html">lpvstochsyn</a></td>
+            <td>LPV controller synthesis for stochastic LPV systems.</td>
+          </tr>
+          <tr>
+            <td><a href="./LPVSYNOPTIONS/html/LPVSYNOPTIONSdoc.html">lpvsynoptions</a></td>
+            <td>Options object for LPV synthesis and analysis.</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- Category 5 -->
+    <section id="timedomain">
+      <h2>Time-Domain Analysis</h2>
+      <table class="referencelist">
+        <tbody>
+          <tr>
+            <td><a href="./LPVLSIM/html/LPVLSIMdoc.html">lpvlsim</a></td>
+            <td>Simulate parameter-dependent time response of a PSS.</td>
+          </tr>
+          <tr>
+            <td><a href="./LPVSTEP/html/LPVSTEPdoc.html">lpvstep</a></td>
+            <td>Simulate parameter-dependent step response of a PSS.</td>
+          </tr>
+          <tr>
+            <td><a href="./LPVINITIAL/html/LPVINITIALdoc.html">lpvinitial</a></td>
+            <td>Simulate initial conditions response of a PSS.</td>
+          </tr>
+          <tr>
+            <td><a href="./LPVIMPULSE/html/LPVIMPULSEdoc.html">lpvimpulse</a></td>
+            <td>Simulate parameter-dependent impulse response of a PSS.</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    
+  </div>
+
+
 </body>
 </html>
