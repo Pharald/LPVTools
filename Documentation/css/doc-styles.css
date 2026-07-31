@@ -1,0 +1,46 @@
+/* ---------- Code block container ---------- */
+.code-block {
+    position: relative;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    margin: 1em 0;
+    overflow: hidden;
+}
+
+.code-block pre {
+    margin: 0;
+    padding: 16px;
+    background-color: #f6f8fa;
+    overflow-x: auto;
+}
+
+/* ---------- Copy button ---------- */
+.copy-btn {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    padding: 4px 12px;
+    font-size: 12px;
+    color: #333;
+    background-color: #fff;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    cursor: pointer;
+    opacity: 0;
+    transition: opacity 0.2s ease, background-color 0.2s ease;
+}
+
+.code-block:hover .copy-btn {
+    opacity: 1;
+}
+
+.copy-btn:hover {
+    background-color: #f0f0f0;
+}
+
+.copy-btn.copied {
+    background-color: #28a745;
+    color: #fff;
+    border-color: #28a745;
+    opacity: 1;
+}
