@@ -130,11 +130,15 @@ if isa(varargin{2},'double')
     
     % Solve for the least squares fit
     C = MonMat\AData;
+    tol = 1e-8; % tolerance
+    tolC = abs(C) >= 1e-8;
+    C = tolC.*C;
+
     RMSerr = norm(MonMat*C-AData)/sqrt(numel(AData));
-    
+
     % Reshape C back to correct dimension:
     C = reshape(C',[sza,Nbas]);
-    
+
     % Define TVREAL objects for each parameter in A.
     TVout = cell(niv,1);
     IVRB = A.Domain.IVRateBounds;
