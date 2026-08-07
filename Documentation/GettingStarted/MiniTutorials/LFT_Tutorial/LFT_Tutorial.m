@@ -1,5 +1,9 @@
 %% Modeling LFT LPV Systems
 %
+
+ %UPDATE ORIGINAL SCRIPT AND GENERATE NEW HTML WHEN IT'S WORKING BECAUSE
+ %YOU CHANGED THE WEIGHTING SCHEME
+
 %% Introduction
 % 
 % A key component of the LFT-based LPVTools infrastructure 
@@ -85,9 +89,9 @@ systemnames = 'P Wu We Wd';
 inputvar = '[r; d; u]';
 outputvar = '[We; Wu; r-P]';
 input_to_We = '[r-P]';
-input_to_Wu = '[u+Wd]';
+input_to_Wu = '[u]';
 input_to_Wd = '[d]';
-input_to_P = '[Wu+u]';
+input_to_P = '[Wd+u]';
 Pg = sysic
 
 
@@ -134,8 +138,23 @@ GAMbLFT
 IC = lft(Pg,KbLFT);
 
 % Compute the induced $L_2$ norm achived by KbLFT
-Gamma = lpvnorm(IC)
+Gamma = lpvnorm(IC); % SAME ERROR WITH LPVTOOLS V1.0 and V2.0
 
+% % =========== ERROR ====================================================
+% 
+% Error using horzcat
+% Dimensions of arrays being concatenated are not consistent.
+% 
+% Error in polefreqauto (line 8)
+%     zp = [zp.z{:};zp.p{:}];
+% 
+% Error in plftss/lpvwcgain (line 47)
+% [omega,defaultpl] = polefreqauto(m,unames,polelist,omega);
+% 
+% Error in plftss/lpvnorm (line 57)
+%     [gamopt,~,Info] = lpvwcgain(P,omega,polelist,lbflag);
+% 
+% % ======================================================================
 
 %%
 % |Gamma| is the upper bound on the induced $L_2$ norm achived by |KbLFT|.

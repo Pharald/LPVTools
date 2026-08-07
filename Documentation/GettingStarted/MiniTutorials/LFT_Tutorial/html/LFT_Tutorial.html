@@ -3,7 +3,16 @@
   PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
 <html><head>
       <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-   <!--
+   
+    <!-- Adding Copy button styles -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MATLAB Plotting Examples</title>
+    <!-- Shared styles -->
+    <link rel="stylesheet" href="../../../../css/doc-styles.css">
+   
+   
+      <!--
 This HTML was auto-generated from MATLAB code.
 To make changes, update the MATLAB code and republish this document.
       --><title>Modeling LFT LPV Systems</title><meta name="generator" content="MATLAB 8.4"><link rel="schema.DC" href="http://purl.org/dc/elements/1.1/"><meta name="DC.date" content="2015-04-20"><meta name="DC.source" content="LFT_Tutorial.m"><style type="text/css">
@@ -66,7 +75,22 @@ table td { padding:7px 5px; text-align:left; vertical-align:top; border:1px soli
 
 
 
-  </style></head><body><div class="content"><h1>Modeling LFT LPV Systems</h1><!--introduction--><!--/introduction--><h2>Contents</h2><div><ul><li><a href="#1">Introduction</a></li><li><a href="#2">Example of LFT construction</a></li><li><a href="#3">LFT-based LPV Synthesis</a></li><li><a href="#8">LPV Analysis Incorporating Rate-Bounds</a></li><li><a href="#10">Pointwise LTI Analysis of LFT-Based LPV Systems</a></li><li><a href="#14">LPV Simulation</a></li><li><a href="#16">References</a></li></ul></div><h2>Introduction<a name="1"></a></h2><p>A key component of the LFT-based LPVTools infrastructure is the core LFT data structure object, referred to as a <tt>tvreal</tt> (denoting a time-varying parameter). The <tt>tvreal</tt> object is used to create a time-varying, real valued scalar object. The <tt>tvreal</tt> has a range, denoting the maximum and minimum value that the time-varying scalar can assume, and a rate-bound denoting the maximum and minimum rate of change of the time-varying scalar. The <tt>tvreal</tt> is used to model individual time-varying parameters, and construct parameter dependent LFT matrices and systems. LPVTools represents LFT-based parameter varying matrices and state-space systems by <tt>plftmat</tt> and <tt>plftss</tt> data objects, respectively. The <tt>plftmat</tt>, and <tt>plftss</tt> objects are constructed using <tt>tvreal</tt> elements, using a syntax that is a direct parallel to the <tt>ureal</tt> syntax that is used to define <tt>umat</tt> and <tt>uss</tt> objects in the Robust Control Toolbox.</p><h2>Example of LFT construction<a name="2"></a></h2><p>We will design a LFT-based LPV controller for the system <img src="LFT_Tutorial_eq00171321353201330515.png" alt="$G(\rho)$">:</p><p><img src="LFT_Tutorial_eq10185677885570011777.png" alt="$$\begin{array}{l@{}l}&#xA; \dot{x} &{}= -\rho x + \rho u\\&#xA; y &{}= x&#xA;\end{array} \ \ \ \ \ \ \ (1)$$"></p><p>LFT-based LPV models are restricted to systems with rational parameter dependence, which the system in Equation (1) satisfies. Hence we can construct <img src="LFT_Tutorial_eq00171321353201330515.png" alt="$G(\rho)$"> as a LFT-based LPV system using a <tt>tvreal</tt>. The first argument of <tt>tvreal</tt> is the name of the parameter, the second argument is the range of the parameter, and the third argment is the range for the parameter's rate of variation. Lets model <img src="LFT_Tutorial_eq00171321353201330515.png" alt="$G(\rho)$"> for <img src="LFT_Tutorial_eq04643076906581464834.png" alt="$1 \leq \rho \leq 10$"> and <img src="LFT_Tutorial_eq02207983535633976857.png" alt="$-1 \leq \dot{\rho} \leq 1$">.</p><pre class="codeinput"><span class="comment">% Define a time-varying real parameter.</span>
+  </style></head><body>
+    <div class="content"><h1>Modeling LFT LPV Systems</h1>
+      <!--introduction--><!--/introduction-->
+      <h2>Contents</h2>
+      <div><ul><li><a href="#1">Introduction</a></li>
+        <li><a href="#2">Example of LFT construction</a></li>
+        <li><a href="#3">LFT-based LPV Synthesis</a></li>
+        <li><a href="#8">LPV Analysis Incorporating Rate-Bounds</a></li>
+        <li><a href="#10">Pointwise LTI Analysis of LFT-Based LPV Systems</a></li>
+        <li><a href="#14">LPV Simulation</a></li>
+        <li><a href="#16">References</a></li></ul>
+        <p>To open this example as a livescript, paste the following into the command window:</p>
+        <pre class="codeinput">openLpvExample(<span class="string">'LFT_Tutorial'</span>) </pre>
+      </div>
+        <h2>Introduction<a name="1"></a></h2>
+        <p>A key component of the LFT-based LPVTools infrastructure is the core LFT data structure object, referred to as a <tt>tvreal</tt> (denoting a time-varying parameter). The <tt>tvreal</tt> object is used to create a time-varying, real valued scalar object. The <tt>tvreal</tt> has a range, denoting the maximum and minimum value that the time-varying scalar can assume, and a rate-bound denoting the maximum and minimum rate of change of the time-varying scalar. The <tt>tvreal</tt> is used to model individual time-varying parameters, and construct parameter dependent LFT matrices and systems. LPVTools represents LFT-based parameter varying matrices and state-space systems by <tt>plftmat</tt> and <tt>plftss</tt> data objects, respectively. The <tt>plftmat</tt>, and <tt>plftss</tt> objects are constructed using <tt>tvreal</tt> elements, using a syntax that is a direct parallel to the <tt>ureal</tt> syntax that is used to define <tt>umat</tt> and <tt>uss</tt> objects in the Robust Control Toolbox.</p><h2>Example of LFT construction<a name="2"></a></h2><p>We will design a LFT-based LPV controller for the system <img src="LFT_Tutorial_eq00171321353201330515.png" alt="$G(\rho)$">:</p><p><img src="LFT_Tutorial_eq10185677885570011777.png" alt="$$\begin{array}{l@{}l}&#xA; \dot{x} &{}= -\rho x + \rho u\\&#xA; y &{}= x&#xA;\end{array} \ \ \ \ \ \ \ (1)$$"></p><p>LFT-based LPV models are restricted to systems with rational parameter dependence, which the system in Equation (1) satisfies. Hence we can construct <img src="LFT_Tutorial_eq00171321353201330515.png" alt="$G(\rho)$"> as a LFT-based LPV system using a <tt>tvreal</tt>. The first argument of <tt>tvreal</tt> is the name of the parameter, the second argument is the range of the parameter, and the third argment is the range for the parameter's rate of variation. Lets model <img src="LFT_Tutorial_eq00171321353201330515.png" alt="$G(\rho)$"> for <img src="LFT_Tutorial_eq04643076906581464834.png" alt="$1 \leq \rho \leq 10$"> and <img src="LFT_Tutorial_eq02207983535633976857.png" alt="$-1 \leq \dot{\rho} \leq 1$">.</p><pre class="codeinput"><span class="comment">% Define a time-varying real parameter.</span>
 rho = tvreal(<span class="string">'rho'</span>,[1 10],[-1 1]);
 
 <span class="comment">% Construct a parameter varying LFT state-space systems:</span>
@@ -75,7 +99,7 @@ P = ss(-rho,rho,1,0)
 The model consists of the following blocks:                                  
   rho: Time-varying real, range = [1,10], rate bounds = [-1,1], 1 occurrences
 </pre><h2>LFT-based LPV Synthesis<a name="3"></a></h2><p>We will use the command <tt>lpvsyn</tt> to synthesize a LFT-based LPV controller for this system. <tt>lpvsyn</tt> requires that the closed-loop performance objectives be characterized in terms of a weighted interconnection (analogous to <a href="matlab:open(fullfile(docroot,'robust/gs/h-infinity-performance.html'))"><img src="LFT_Tutorial_eq01493845927355890391.png" alt="$H_\infty$"> performance problems</a>) so we define one using a set of dynamic weights and the command <tt>sysic</tt>.</p><p>The exogenous signal passing through the weight <tt>Wd</tt> is added to the control signal from the controller. The weight <tt>Wu</tt> acts on the disturbed control signal going from the control to the plant input. The weight <tt>We</tt> acts on the error between the reference signal and the plant output.</p><p>The <tt>Wu</tt> weight expresses the requirement that the control signal should be less than 10 up to 1 rad/s, roll off and cross over at 10 rad/s, and be less than 0.1 above 100 rad/s. The <tt>We</tt> weight expresses the requirement that the tracking error be less than 0.2 at frequencies below 1 rad/s, it can then increase, and must be less than 1 at 5 rad/s, and less than 5 at frequencies above 25 rad/s. The <tt>Wd</tt> expresses the fact that the disturbance on the control signal will have magnitude no larger than 0.1.</p><pre class="codeinput"><span class="comment">% Define and plot weights for synthesis problem</span>
-Wu = tf([10 10],[1 100]);
+Wu = tf([1 1],[1 100]);
 We = tf([1 25],[5 5]);
 Wd = ss(0.1);
 
@@ -85,9 +109,9 @@ legend(<span class="string">'Wu'</span>,<span class="string">'We'</span>)
 inputvar = <span class="string">'[r; d; u]'</span>;
 outputvar = <span class="string">'[We; Wu; r-P]'</span>;
 input_to_We = <span class="string">'[r-P]'</span>;
-input_to_Wu = <span class="string">'[u+Wd]'</span>;
+input_to_Wu = <span class="string">'[u]'</span>;
 input_to_Wd = <span class="string">'[d]'</span>;
-input_to_P = <span class="string">'[Wu+u]'</span>;
+input_to_P = <span class="string">'[Wd+u]'</span>;
 Pg = sysic
 </pre><pre class="codeoutput">Continuous-time PLFTSS with 3 outputs, 3 inputs, 3 states.                   
 The model consists of the following blocks:                                  
@@ -98,14 +122,14 @@ ncon = 1;
 [KbLFT,GAMbLFT,INFObLFT] = lpvsyn(Pg,nmeas,ncon);
 </pre><p>The LFT-based controller <tt>KbLFT</tt> is guarenteed to acheive a induced <img src="LFT_Tutorial_eq14766676290793252675.png" alt="$L_2$"> norm of <tt>GAMbLFT</tt>:</p><pre class="codeinput">GAMbLFT
 </pre><pre class="codeoutput">GAMbLFT =
-    2.1480
+    1.0535
 </pre><p>There are two important points to note. First, the algorithm implemented in <tt>lpvsyn</tt> for LFT-based LPV systems (see [1,2,3,4] for details), does not take into account the bounds on the parameter rate-of-variation. Hence, <tt>GAMbLFT</tt> is a bound on the induced <img src="LFT_Tutorial_eq14766676290793252675.png" alt="$L_2$"> norm when there are no limits to how fast the parameter can change with time. Second, <tt>GAMbLFT</tt> is only an upper bound on the induced <img src="LFT_Tutorial_eq14766676290793252675.png" alt="$L_2$"> norm achived by <tt>KbLFT</tt> Hence, for input signals that have induced <img src="LFT_Tutorial_eq14766676290793252675.png" alt="$L_2$"> norms bounded by 1, the induced <img src="LFT_Tutorial_eq14766676290793252675.png" alt="$L_2$"> norm is guarenteed to be no larger than <tt>GAMbLFT</tt>. for any parameter trajectory such that: <img src="LFT_Tutorial_eq02826241707122458899.png" alt="$1 \leq \rho(t) \leq 10$"></p><h2>LPV Analysis Incorporating Rate-Bounds<a name="8"></a></h2><p>The system does have  rate-bounds on the parameter <img src="LFT_Tutorial_eq17334332337613292611.png" alt="$-1 \leq \dot{\rho}(t) \leq 1$">. We will now compute a induced <img src="LFT_Tutorial_eq14766676290793252675.png" alt="$L_2$"> norm achived by <tt>KbLFT</tt> when these bounds are taken into account. To do this we use the function <tt>lpvnorm</tt>, which will detect the rate-bounds in the system and incorporate them into the analysis:</p><pre class="codeinput"><span class="comment">% Form weighted interconnection with controller in the loop:</span>
 IC = lft(Pg,KbLFT);
 
 <span class="comment">% Compute the induced $L_2$ norm achived by KbLFT</span>
 Gamma = lpvnorm(IC)
 </pre><pre class="codeoutput">Gamma =
-    1.7317
+    1..347
 </pre><p><tt>Gamma</tt> is the upper bound on the induced <img src="LFT_Tutorial_eq14766676290793252675.png" alt="$L_2$"> norm achived by <tt>KbLFT</tt>. Hence, for input signals that have induced <img src="LFT_Tutorial_eq14766676290793252675.png" alt="$L_2$"> norms bounded by 1, <tt>KbLFT</tt> is guarenteed to achieve an induced <img src="LFT_Tutorial_eq14766676290793252675.png" alt="$L_2$"> norm that is no greater than <tt>Gamma</tt> for all <a href="..\..\..\..\Concepts\PermissibleTrajectories\html\PermissibleTrajectories.html">permissible parameter trajectories</a> (in this case: <img src="LFT_Tutorial_eq02826241707122458899.png" alt="$1 \leq \rho(t) \leq 10$"> and <img src="LFT_Tutorial_eq17334332337613292611.png" alt="$-1 \leq \dot{\rho}(t) \leq 1$">). We note that the induced <img src="LFT_Tutorial_eq14766676290793252675.png" alt="$L_2$"> norm achived by <tt>KbLFT</tt> is significantly lower when the rate-bounds on the parameter are taken into account.</p><h2>Pointwise LTI Analysis of LFT-Based LPV Systems<a name="10"></a></h2><p>A LFT-based LPV system can be transformed into a Linear Time-Invariant (LTI) system by holding its parameters at a constant value. Hence, it is possible to apply standard LTI analysis techniques to evaluate the pointwise performance of the LFT-based LPV controller. We will evaluate its performance on a grid of 5 points: <img src="LFT_Tutorial_eq11421988862769186366.png" alt="$\rho \in [1,2,3,4,5]$">. The syntax to perform pointwise LTI analysis requires the user to pass in a <tt>rgrid</tt> object that specifies the grid of parameter values that the LFT-based LPV system should be evaluated at. Hence, we define the <tt>rgrid</tt> object <tt>Domain</tt> to specify the desired grid points:</p><pre class="codeinput"><span class="comment">% Define the grid of parameter values:</span>
 Domain = rgrid(<span class="string">'rho'</span>,1:5,[-1 1])
 </pre><pre class="codeoutput">RGRID with the following parameters:                       
@@ -132,7 +156,13 @@ ptraj.rho = 4*sin(0.25*t)+5;
 
 <span class="comment">% Perform LPV simulation:</span>
 lpvstep(CL(<span class="string">'y'</span>,<span class="string">'r'</span>),ptraj);
-</pre><img vspace="5" hspace="5" src="LFT_Tutorial_04.png" alt=""> <p>The tracking response is excellent for this particular parameter trajectory, and settles down to a steady state error of approximatly 20%.</p><h2>References<a name="16"></a></h2><div><ol><li>A. Packard, "Gain Scheduling via Linear Fractional Transformations," <i>System and Control Letters</i>, 1994.</li><li>P. Apkarian and P. Gahinet, "A Convex Characterization of Gain-Scheduled H-Infinity Controllers," <i>IEEE Transactions on Automatic Control,</i> Vol. 40, No. 5 pp. 853-864, 1995.</li><li>P. Apkarian and P. Gahinet, "Erratum to: A Convex Characterization of Gain-Scheduled H-Infinity Controllers," <i>IEEE Transactions on Automatic Control,</i> 1995.</li><li>P. Gahinet, "Explicit Controller Formulas for LMI-based H-Infinity Synthesis," <i>Automatica</i>, Vol. 32, No. 7, pp. 1007-1014, 1996.</li></ol></div><p class="footer"><br><a href="http://www.mathworks.com/products/matlab/">Published with MATLAB&reg; R2014b</a><br></p></div><!--
+</pre><img vspace="5" hspace="5" src="LFT_Tutorial_04.png" alt=""> <p>The tracking response is excellent for this particular parameter trajectory, and settles down to a steady state error of approximatly 20%.</p><h2>References<a name="16"></a></h2><div><ol><li>A. Packard, "Gain Scheduling via Linear Fractional Transformations," <i>System and Control Letters</i>, 1994.</li><li>P. Apkarian and P. Gahinet, "A Convex Characterization of Gain-Scheduled H-Infinity Controllers," <i>IEEE Transactions on Automatic Control,</i> Vol. 40, No. 5 pp. 853-864, 1995.</li><li>P. Apkarian and P. Gahinet, "Erratum to: A Convex Characterization of Gain-Scheduled H-Infinity Controllers," <i>IEEE Transactions on Automatic Control,</i> 1995.</li><li>P. Gahinet, "Explicit Controller Formulas for LMI-based H-Infinity Synthesis," <i>Automatica</i>, Vol. 32, No. 7, pp. 1007-1014, 1996.</li></ol></div><p class="footer"><br><a href="http://www.mathworks.com/products/matlab/">Published with MATLAB&reg; R2014b</a><br></p></div>
+
+<!-- Shared script for copy button -->
+    <script src="../../../../js/copy-code.js"></script>
+
+
+<!--
 ##### SOURCE BEGIN #####
 %% Modeling LFT LPV Systems
 %
