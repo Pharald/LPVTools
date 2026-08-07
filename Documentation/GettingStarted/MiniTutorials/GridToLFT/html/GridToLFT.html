@@ -91,7 +91,7 @@ table td { padding:7px 5px; text-align:left; vertical-align:top; border:1px soli
       </div>
 
   <p>To open this example as a livescript, paste the following into the command window:</p>
-  <pre class="codeinput">openLpvExample(<span class="string">'Grid_Analysis'</span>) </pre>
+  <pre class="codeinput">openLpvExample(<span class="string">'GridToLFT'</span>) </pre>
 
       <h2>Define a Grid-Based LPV Model<a name="1"></a></h2><p>We have a LPV model <img src="GridToLFT_eq00171321353201330515.png" alt="$G(\rho)$">:</p><p><img src="GridToLFT_eq14922862276111233840.png" alt="$$\begin{array}{l@{}l}&#xA; \dot{x}_G &{}= -\rho_1 x_G + \rho_2 u_G \\&#xA; y &{}= \rho_1*\rho_2 x_G&#xA;\end{array} \ \ \ \ \ \ \ (1)$$"></p><p>which is modeled as a grid-based LPV model using <tt>pss</tt> and <tt>pgrid</tt> objects:</p><pre class="codeinput"><span class="comment">% Define a time-varying real parameter.</span>
 rho1 = pgrid(<span class="string">'rho1'</span>,1:10,[-1 1]);
