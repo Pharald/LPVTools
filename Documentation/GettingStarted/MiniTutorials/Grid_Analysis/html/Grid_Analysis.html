@@ -3,7 +3,14 @@
   PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
 <html><head>
       <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-   <!--
+    <!-- Adding Copy button styles -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MATLAB Plotting Examples</title>
+    <!-- Shared styles -->
+    <link rel="stylesheet" href="../../../../css/doc-styles.css">
+   
+      <!--
 This HTML was auto-generated from MATLAB code.
 To make changes, update the MATLAB code and republish this document.
       --><title>LPV Analysis</title><meta name="generator" content="MATLAB 8.4"><link rel="schema.DC" href="http://purl.org/dc/elements/1.1/"><meta name="DC.date" content="2015-03-13"><meta name="DC.source" content="Grid_Analysis.m"><style type="text/css">
@@ -117,7 +124,11 @@ ptraj.delta = sin(t);
 hold <span class="string">on</span>
 lpvstep(G*delta,ptraj)
 legend(<span class="string">'\delta G'</span>,<span class="string">'G\delta'</span>,<span class="string">'location'</span>,<span class="string">'best'</span>)
-</pre><img vspace="5" hspace="5" src="Grid_Analysis_03.png" alt=""> <h2>Summary<a name="10"></a></h2><p>The preceding example demonstrates the power of the LPV approach, and its ability to augment traditional LTI analysis methods with results that take into account the time-varying nature of system components.</p><p>If the time varying nature of <img src="Grid_Analysis_eq06646721004341227832.png" alt="$\delta$"> is ignored, an analysis in the LTI framework indicates that the two signal paths in Figure 1 are equivalent. However, if the the time-varying nature of <img src="Grid_Analysis_eq06646721004341227832.png" alt="$\delta$"> is taken into account, an analysis in the LPV framework demonstrates that the position of <img src="Grid_Analysis_eq06646721004341227832.png" alt="$\delta$"> in this interconnection can have a drastic effect on the results.</p><p>If <img src="Grid_Analysis_eq06646721004341227832.png" alt="$\delta$"> varies slowly with time the difference between the two signal paths is small, e.g. its on the order of 1% when <img src="Grid_Analysis_eq07563299614450072918.png" alt="$|\dot{\delta}| \leq 0.01$">. However, when <img src="Grid_Analysis_eq06646721004341227832.png" alt="$\delta$"> changes faster, the difference becomes significant, e.g. the difference between the two singal paths is on the order of 20% when <img src="Grid_Analysis_eq05248855125988645740.png" alt="$|\dot{\delta}| = 0.2$">, .</p><h2>Reference<a name="11"></a></h2><p>This example was published by Tamas Peni and Peter Seiler in [1]</p><div><ol><li>T. Peni, and P. Seiler, "Computation of a lower bound for the induced L2 norm of LPV systems," <i>accepted to the American Control Conference</i>, 2015.</li></ol></div><p class="footer"><br><a href="http://www.mathworks.com/products/matlab/">Published with MATLAB&reg; R2014b</a><br></p></div><!--
+</pre><img vspace="5" hspace="5" src="Grid_Analysis_03.png" alt=""> <h2>Summary<a name="10"></a></h2><p>The preceding example demonstrates the power of the LPV approach, and its ability to augment traditional LTI analysis methods with results that take into account the time-varying nature of system components.</p><p>If the time varying nature of <img src="Grid_Analysis_eq06646721004341227832.png" alt="$\delta$"> is ignored, an analysis in the LTI framework indicates that the two signal paths in Figure 1 are equivalent. However, if the the time-varying nature of <img src="Grid_Analysis_eq06646721004341227832.png" alt="$\delta$"> is taken into account, an analysis in the LPV framework demonstrates that the position of <img src="Grid_Analysis_eq06646721004341227832.png" alt="$\delta$"> in this interconnection can have a drastic effect on the results.</p><p>If <img src="Grid_Analysis_eq06646721004341227832.png" alt="$\delta$"> varies slowly with time the difference between the two signal paths is small, e.g. its on the order of 1% when <img src="Grid_Analysis_eq07563299614450072918.png" alt="$|\dot{\delta}| \leq 0.01$">. However, when <img src="Grid_Analysis_eq06646721004341227832.png" alt="$\delta$"> changes faster, the difference becomes significant, e.g. the difference between the two singal paths is on the order of 20% when <img src="Grid_Analysis_eq05248855125988645740.png" alt="$|\dot{\delta}| = 0.2$">, .</p><h2>Reference<a name="11"></a></h2><p>This example was published by Tamas Peni and Peter Seiler in [1]</p><div><ol><li>T. Peni, and P. Seiler, "Computation of a lower bound for the induced L2 norm of LPV systems," <i>accepted to the American Control Conference</i>, 2015.</li></ol></div><p class="footer"><br><a href="http://www.mathworks.com/products/matlab/">Published with MATLAB&reg; R2014b</a><br></p></div>
+<!-- Shared script for copy button -->
+    <script src="../../../../js/copy-code.js"></script>
+
+<!--
 ##### SOURCE BEGIN #####
 %% LPV Analysis
 %
