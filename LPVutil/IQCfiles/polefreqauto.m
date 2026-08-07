@@ -5,7 +5,7 @@ function [omega,defaultpl] = polefreqauto(G,unames,polelist,omega)
 if isequal(omega,'nogenfresp') || isempty(omega)
     % Autoselect frequency grid.
     zp = zpk(G);
-    zp = [zp.z{:};zp.p{:}];
+    zp = vertcat(zp.z{:},zp.p{:}); %[zp.z{:};zp.p{:}];
     zp = zp(abs(zp)>1e5*eps & imag(zp)>=0,:);
     fzp = abs(zp);
     
