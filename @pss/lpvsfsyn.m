@@ -128,8 +128,11 @@ end
 
 nx = size(Pdata.A,1);
 Dom = P.Domain;
-F = pmat(reshape(F,[ncont; nx; Dom.LIVData]'),Dom);
-
+if ~isempty(F)
+    F = pmat(reshape(F,[ncont; nx; Dom.LIVData]'),Dom);
+else
+    return;
+end
 
 
 

@@ -172,6 +172,17 @@ Wu = ss(W3);
 Pcop = W2\P*W4;
 
 [~,M,~,L] = lpvlccf(Pcop,Xb);
+Info = [];
+Info.L = L;
+
+% Handle Infeasible Case
+if isempty(M)
+    % state feedback solution populated with empty values and return
+    K = [];
+    Gamma = [];
+    Info = struct('xopt',[],'copt',[],'lmisys',[]);
+    return;
+end
 
 [A,B,C,D] = ssdata(P);
 [nmeas,ncont] = size(P); % u
@@ -186,8 +197,14 @@ tmp = parallel(Psf,W3,(nperf+1:nperf+ncont),1:ncont,[],[]);
 Psfweighted = blkdiag(W1,eye(ncont))*tmp;
 
 [F,Gamma,Info] = lpvsfsyn(Psfweighted,ncont,Yb,'L2',opt);
-
 Info.L = L;
+
+% Handle Infeasible Case
+if isempty(F)
+    % controller populated with empty value and return
+    K = [];
+    return;
+end
 
 % reconstruct controller
 nx = size(A,1);
