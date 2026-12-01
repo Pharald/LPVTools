@@ -243,7 +243,6 @@ if ~isequal(opt.Solver,'lmilab')
 end
 
 [copt,xopt] = mincx(lmisys,c,LMIopt,x0);
-gam = 1/dec2mat(lmisys,xopt,ginv);
 info = [];
 
 % Handle Infeasible LMI Case
@@ -253,6 +252,7 @@ if isempty(xopt)
     info = struct('xopt',xopt,'copt',copt,'lmisys',lmisys);
     return;
 else
+    gam = 1/dec2mat(lmisys,xopt,ginv);
     if isequal(Method,'BackOff')
         opt2 = opt;
         opt2.Method = 'MaxFeas';
