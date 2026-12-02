@@ -86,6 +86,7 @@ classdef rgrid
         IVName = cell(0,1);
         IVData = cell(0,1);
         IVRateBounds = zeros(0,2);
+        IVEnvelope = zeros(0,0);
     end
     
     methods
@@ -185,7 +186,7 @@ classdef rgrid
                 if pflag==0
                     error(errstr);
                 end
-            elseif nargin == 3
+            elseif nargin >= 3
                 if iscell(IVName)
                     % Set properties of rgrid object
                     obj.IVName = IVName;
@@ -206,11 +207,16 @@ classdef rgrid
                     IVData{i} = IVData{i}(:);
                 end
                 obj.IVData = IVData;
-                [pflag,errstr] = isvalid(obj);
+                if nargin>3 && isa(varargin{:},"double")
+                    % define coordinate input
+                    IVEnvelope = varargin{:};
+                    obj.IVEnvelope = IVEnvelope;
+                end
+                                [pflag,errstr] = isvalid(obj);
                 if pflag==0
                     error(errstr);
                 end
-            elseif nargin>3
+            elseif nargin > 4
                 error('Incorrect number of input arguments');
             end
         end
@@ -248,6 +254,11 @@ classdef rgrid
         % set: No validity checks
         function obj = set.IVRateBounds(obj,Value)
             obj.IVRateBounds = Value;
+        end
+
+        % set: No validity checks
+        function obj = set.IVEnvelope(obj,Value)
+            obj.IVEnvelope = Value;
         end
         
         % Set properties that are publicaly available to the user
@@ -439,7 +450,7 @@ classdef rgrid
                 Namei = obj.IVName{i};
                 RBi = obj.IVRateBounds(i,:);
                 GDi = obj.IVData{i};
-                
+
                 if ~strncmp( Namei, obj.ArrayName, length(obj.ArrayName) )
                     D = [Namei ': Gridded real, '];
                     
@@ -452,8 +463,18 @@ classdef rgrid
                     
                     s = char(s,['  ' D]);
                 end
+
             end
+
+            Env = obj.IVEnvelope; 
+            if ~isempty(Env)
+                np = sprintf('%d',size(Env,1));
+                D = [ 'Sub-envelope of domain is defined with ' np ' points'];
+
+                s = char(s,['  ' D]);
             
+            end
+
             if nargout==0
                 disp(s);
             end
@@ -605,13 +626,33 @@ classdef rgrid
             % Check for repeated names:
             U = unique(obj.IVName);
             if length(U)~=obj.NumIV
-                error('Repeated IV name is not allowed in rgrid')
+                pflag = 0;
+                errstr = 'Repeated IV name is not allowed in rgrid';
             end
             
+            % IVEnvelope must be an N-by-nParam matrix
+            IVE = obj.IVEnvelope;
+            if ~isempty(IVE)
+                if size(IVE,2) ~= numel(IVN) || ndims(IVE)~=2
+                     pflag = 0;
+                    errstr = 'IVEnvelope must be a matrix with dimensions NxM where N is equal to the number of points and M the number of scheduling parameters';
+                end
+
+                if 1
+                    warning('Check not implemented yet: Coordinates in IVEnvelope mut lie within the scheduling parameter domains')
+%                     plag = 0;
+%                     errstr = 'Coordinates in IVEnvelope mut lie within
+%                     the scheduling parameter domains';
+
+                end
+            end
             
             if pflag==0 && nargout==0
                 error(errstr);
             end
+
+           
+
         end
         
         % XXX PJS: Replace vertcat with rgrid(a1,a2,..) syntax
