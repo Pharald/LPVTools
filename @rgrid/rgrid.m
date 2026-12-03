@@ -13,6 +13,12 @@
 %   variable then IVName can be specified as a single char, IVData can be
 %   specified as a single vector of sorted real data, and IVRateBounds can
 %   be specified as a 1-by-2 row vector of real numbers.
+%
+%   R = RGRID(IVName,IVData,IVRateBounds,IVEnvelope) creates a rectangular
+%   grid object with a specified subset of points, defined as coordinates,
+%   given by IVEnvelope. IVEnvelope must be a nxm matrix where n is the
+%   number of specified points and m the number of scheduling parameters
+%   listed in IVName.
 % 
 %   % EXAMPLE: (CUT/PASTE)
 %   % Create an RGRID object with independent variable 'a', grid data 4:10.
@@ -123,16 +129,26 @@ classdef rgrid
                 allIVName = cell(0,1);
                 allIVData = cell(0,1);
                 allIVRateBounds = [];
+				IVEnvelope = [];
+				warn = 0;
+				
                 for i=1:nin
                     % Lift all pgrids to rgrids
                     allgrid{i} = rgrid( allgrid{i} );
-                    
                     allIVName = [allIVName; allgrid{i}.IVName];
                     allIVData = [allIVData; allgrid{i}.IVData];
                     allIVRateBounds = [allIVRateBounds; allgrid{i}.IVRateBounds];
+					if ~isempty(allgrid{i}.IVEnvelope)
+ 						% not possible to merge envelopes with different IVNames in different rgrids
+						warnstr = 'when combining pgrids and rgrids, merging coordinates is not supported';
+						warn = 1;
+					end
                 end
-                
-                obj = rgrid(allIVName,allIVData,allIVRateBounds);
+				if warn
+					warning(warnstr);
+				end                
+
+                obj = rgrid(allIVName,allIVData,allIVRateBounds,IVEnvelope);
                 
             elseif (nargin==2)
                 if isa(IVName,'rgrid')
@@ -158,7 +174,8 @@ classdef rgrid
                     IVName = [Domain.IVName; tmpCell(:,1)];
                     IVData = [Domain.IVData; tmpCell(:,2)];
                     IVRateBounds = [Domain.IVRateBounds; repmat([-inf,inf],[Ndim,1])];
-                    obj = rgrid(IVName,IVData,IVRateBounds);
+                    IVEnvelope = Domain.IVEnvelope; % pass coordinates through
+                    obj = rgrid(IVName,IVData,IVRateBounds,IVEnvelope);
                 elseif iscell(IVName)
                     % Set properties of rgrid object
                     obj.IVName = IVName;
