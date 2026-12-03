@@ -178,11 +178,12 @@ classdef (InferiorClasses={?ss,?tf,?zpk,?frd,?pmat,?ureal,?ucomplex,...
             IVNamePrivate = DomainPrivate.IVName;
             IVDataPrivate = DomainPrivate.IVData;
             IVRateBoundsPrivate = DomainPrivate.IVRateBounds;
+            IVEnvelopePrivate = DomainPrivate.IVEnvelope;
             
             ArrayName = DomainPrivate.ArrayName;
             idx =strncmp(ArrayName,DomainPrivate.IVName,length(ArrayName));
             Domain = rgrid( IVNamePrivate(~idx), IVDataPrivate(~idx),...
-                IVRateBoundsPrivate(~idx,:));
+                IVRateBoundsPrivate(~idx,:),IVEnvelopePrivate(:,~idx));
         end
         
 
